@@ -9,9 +9,7 @@ interface HeroProps {
 }
 
 const Hero = ({ theme, onToggleTheme }: HeroProps) => {
-  if (!heroConfig.decodeText && heroConfig.navItems.length === 0) {
-    return null;
-  }
+  const hasHeroContent = Boolean(heroConfig.decodeText) || heroConfig.navItems.length > 0;
 
   const heroRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -23,6 +21,11 @@ const Hero = ({ theme, onToggleTheme }: HeroProps) => {
   const [displayText, setDisplayText] = useState(' '.repeat(targetText.length));
 
   useEffect(() => {
+    if (!heroConfig.decodeText) {
+      setDisplayText('');
+      return;
+    }
+
     let iteration = 0;
     const maxIterations = targetText.length * 8;
 
@@ -51,6 +54,10 @@ const Hero = ({ theme, onToggleTheme }: HeroProps) => {
   }, [chars, targetText]);
 
   useEffect(() => {
+    if (!hasHeroContent) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.fromTo(navRef.current, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' });
 
@@ -62,7 +69,7 @@ const Hero = ({ theme, onToggleTheme }: HeroProps) => {
     }, heroRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasHeroContent]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -102,6 +109,10 @@ const Hero = ({ theme, onToggleTheme }: HeroProps) => {
       document.body.removeChild(fallbackAnchor);
     }
   };
+
+  if (!hasHeroContent) {
+    return null;
+  }
 
   return (
     <section id="home" ref={heroRef} className="section-shell min-h-screen overflow-hidden pt-28 md:pt-32" aria-labelledby="hero-title">

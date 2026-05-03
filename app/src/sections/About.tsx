@@ -7,13 +7,15 @@ import { aboutConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
-  if (aboutConfig.paragraphs.length === 0) {
-    return null;
-  }
+  const hasAboutContent = aboutConfig.paragraphs.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasAboutContent) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const items = gsap.utils.toArray<HTMLElement>('[data-reveal]');
 
@@ -40,7 +42,11 @@ const About = () => {
     return () => {
       ctx.revert();
     };
-  }, []);
+  }, [hasAboutContent]);
+
+  if (!hasAboutContent) {
+    return null;
+  }
 
   return (
     <section id="about" ref={sectionRef} className="section-shell" aria-labelledby="about-title">

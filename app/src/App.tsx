@@ -22,16 +22,15 @@ const THEME_STORAGE_KEY = 'portfolio-theme';
 function App() {
   useLenis();
 
-  const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    return savedTheme === 'light' ? 'light' : 'dark';
+  });
 
   useEffect(() => {
     if (siteConfig.title) {
       document.title = siteConfig.title;
     }
-
-    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    const resolvedTheme: ThemeMode = savedTheme === 'light' ? 'light' : 'dark';
-    setTheme(resolvedTheme);
   }, []);
 
   useEffect(() => {

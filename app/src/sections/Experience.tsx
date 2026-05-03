@@ -7,13 +7,15 @@ import { experienceConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const Experience = () => {
-  if (experienceConfig.experiences.length === 0) {
-    return null;
-  }
+  const hasExperience = experienceConfig.experiences.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasExperience) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.experience-card');
 
@@ -38,7 +40,11 @@ const Experience = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasExperience]);
+
+  if (!hasExperience) {
+    return null;
+  }
 
   return (
     <section id="experience" ref={sectionRef} className="section-shell" aria-labelledby="experience-title">

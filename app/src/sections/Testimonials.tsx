@@ -7,13 +7,15 @@ import { testimonialsConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const Testimonials = () => {
-  if (testimonialsConfig.testimonials.length === 0) {
-    return null;
-  }
+  const hasTestimonials = testimonialsConfig.testimonials.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasTestimonials) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.testimonial-card');
 
@@ -38,7 +40,11 @@ const Testimonials = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasTestimonials]);
+
+  if (!hasTestimonials) {
+    return null;
+  }
 
   return (
     <section id="testimonials" ref={sectionRef} className="section-shell" aria-labelledby="testimonials-title">

@@ -7,13 +7,15 @@ import { openSourceConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const OpenSource = () => {
-  if (openSourceConfig.contributions.length === 0) {
-    return null;
-  }
+  const hasContributions = openSourceConfig.contributions.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasContributions) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.oss-card');
 
@@ -38,7 +40,11 @@ const OpenSource = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasContributions]);
+
+  if (!hasContributions) {
+    return null;
+  }
 
   return (
     <section id="open-source" ref={sectionRef} className="section-shell" aria-labelledby="open-source-title">

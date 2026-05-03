@@ -75,13 +75,15 @@ const getCategoryIcon = (name: string): LucideIcon => categoryIconMap[name] || L
 const getSkillIcon = (name: string): LucideIcon => skillIconMap[name] || Code2;
 
 const Skills = () => {
-  if (skillsConfig.categories.length === 0) {
-    return null;
-  }
+  const hasSkills = skillsConfig.categories.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasSkills) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const groups = gsap.utils.toArray<HTMLElement>('.skill-group');
 
@@ -106,7 +108,11 @@ const Skills = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasSkills]);
+
+  if (!hasSkills) {
+    return null;
+  }
 
   return (
     <section id="skills" ref={sectionRef} className="section-shell" aria-labelledby="skills-title">

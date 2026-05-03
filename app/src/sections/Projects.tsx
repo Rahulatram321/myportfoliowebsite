@@ -9,9 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 type ProjectFilter = 'all' | 'featured';
 
 const Projects = () => {
-  if (projectsConfig.projects.length === 0) {
-    return null;
-  }
+  const hasProjects = projectsConfig.projects.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all');
@@ -42,6 +40,10 @@ const Projects = () => {
   };
 
   useEffect(() => {
+    if (!hasProjects) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.project-card');
       cards.forEach((card, index) => {
@@ -65,7 +67,11 @@ const Projects = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [activeFilter, displayedProjects.length]);
+  }, [activeFilter, displayedProjects.length, hasProjects]);
+
+  if (!hasProjects) {
+    return null;
+  }
 
   return (
     <section id="projects" ref={sectionRef} className="section-shell" aria-labelledby="projects-title">

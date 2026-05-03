@@ -7,13 +7,15 @@ import { hackathonsConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const Hackathons = () => {
-  if (hackathonsConfig.items.length === 0) {
-    return null;
-  }
+  const hasHackathons = hackathonsConfig.items.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasHackathons) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.hackathon-card');
 
@@ -38,7 +40,11 @@ const Hackathons = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasHackathons]);
+
+  if (!hasHackathons) {
+    return null;
+  }
 
   return (
     <section id="hackathons" ref={sectionRef} className="section-shell" aria-labelledby="hackathons-title">

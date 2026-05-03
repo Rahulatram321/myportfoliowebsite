@@ -15,9 +15,7 @@ const SOCIAL_ICON_MAP = {
 } as const;
 
 const Contact = () => {
-  if (!contactConfig.email) {
-    return null;
-  }
+  const hasContactEmail = Boolean(contactConfig.email);
 
   const sectionRef = useRef<HTMLElement>(null);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -25,6 +23,10 @@ const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
+    if (!hasContactEmail) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const blocks = gsap.utils.toArray<HTMLElement>('.contact-reveal');
       blocks.forEach((block, index) => {
@@ -48,7 +50,7 @@ const Contact = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasContactEmail]);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -62,6 +64,10 @@ const Contact = () => {
       window.setTimeout(() => setIsSubmitted(false), 2500);
     }, 1200);
   };
+
+  if (!hasContactEmail) {
+    return null;
+  }
 
   return (
     <section id="contact" ref={sectionRef} className="section-shell" aria-labelledby="contact-title">

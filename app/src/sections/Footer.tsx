@@ -7,13 +7,15 @@ import { contactConfig, footerConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
-  if (!footerConfig.brandName) {
-    return null;
-  }
+  const hasFooterBrand = Boolean(footerConfig.brandName);
 
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasFooterBrand) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.footer-reveal',
@@ -34,7 +36,7 @@ const Footer = () => {
     }, footerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasFooterBrand]);
 
   const scrollToSection = (sectionId: string) => {
     const target = document.getElementById(sectionId);
@@ -48,6 +50,10 @@ const Footer = () => {
     { icon: Linkedin, href: 'https://www.linkedin.com/in/rahul-atram-3aa7022a7', label: 'LinkedIn' },
     { icon: Instagram, href: 'https://www.instagram.com/rahulatram___/', label: 'Instagram' },
   ];
+
+  if (!hasFooterBrand) {
+    return null;
+  }
 
   return (
     <footer ref={footerRef} className="section-shell pt-10" aria-label="Site footer">

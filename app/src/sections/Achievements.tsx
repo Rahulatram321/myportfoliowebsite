@@ -7,13 +7,15 @@ import { achievementsConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const Achievements = () => {
-  if (achievementsConfig.achievements.length === 0) {
-    return null;
-  }
+  const hasAchievements = achievementsConfig.achievements.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasAchievements) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.achievement-card');
 
@@ -38,7 +40,11 @@ const Achievements = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasAchievements]);
+
+  if (!hasAchievements) {
+    return null;
+  }
 
   return (
     <section id="achievements" ref={sectionRef} className="section-shell" aria-labelledby="achievements-title">

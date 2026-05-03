@@ -7,13 +7,15 @@ import { writingConfig } from '../config';
 gsap.registerPlugin(ScrollTrigger);
 
 const Blog = () => {
-  if (writingConfig.posts.length === 0) {
-    return null;
-  }
+  const hasPosts = writingConfig.posts.length > 0;
 
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!hasPosts) {
+      return;
+    }
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.writing-card');
 
@@ -38,7 +40,11 @@ const Blog = () => {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [hasPosts]);
+
+  if (!hasPosts) {
+    return null;
+  }
 
   return (
     <section id="writing" ref={sectionRef} className="section-shell" aria-labelledby="writing-title">

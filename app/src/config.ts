@@ -719,7 +719,7 @@ export const openSourceConfig: OpenSourceConfig = {
       organization: 'Hyperledger Besu',
       title: 'Plugin API enhancement with versioning + watchdog logic',
       summary:
-        'Opened PR #10252: \"feat: enhance Plugin API with versioning and implement novel Watchdog...\"',
+        'Opened PR #10252: "feat: enhance Plugin API with versioning and implement novel Watchdog..."',
       tags: ['feature'],
       link: 'https://github.com/besu-eth/besu/pull/10252',
     },
@@ -729,7 +729,7 @@ export const openSourceConfig: OpenSourceConfig = {
       organization: 'SONiC',
       title: 'Build system optimization contribution',
       summary:
-        'Opened PR #1837: \"debian: Avoid double libsairedis build for syncd-rpc\".',
+        'Opened PR #1837: "debian: Avoid double libsairedis build for syncd-rpc".',
       tags: ['bug fix', 'performance'],
       link: 'https://github.com/sonic-net/sonic-sairedis/pull/1837',
     },
@@ -739,7 +739,7 @@ export const openSourceConfig: OpenSourceConfig = {
       organization: 'SONiC',
       title: 'FlexCounter bulk operation fix',
       summary:
-        'Opened PR #1822: \"syncd: skip invalid VIDs in FlexCounter bulk operation\".',
+        'Opened PR #1822: "syncd: skip invalid VIDs in FlexCounter bulk operation".',
       tags: ['bug fix', 'performance'],
       link: 'https://github.com/sonic-net/sonic-sairedis/pull/1822',
     },

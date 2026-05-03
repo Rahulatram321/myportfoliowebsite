@@ -51,7 +51,20 @@ export const useScrollTrigger = <T extends HTMLElement>(
     return () => {
       st.kill();
     };
-  }, []);
+  }, [
+    callback,
+    options.end,
+    options.markers,
+    options.onEnter,
+    options.onEnterBack,
+    options.onLeave,
+    options.onLeaveBack,
+    options.onUpdate,
+    options.pin,
+    options.scrub,
+    options.start,
+    options.trigger,
+  ]);
 
   return elementRef as RefObject<T>;
 };
