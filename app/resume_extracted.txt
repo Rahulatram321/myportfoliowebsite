@@ -1,0 +1,61 @@
+Rahul Atram
+Third-Year Undergraduate|Computer Science & Engineering
+SGGS Institute of Engineering and Technology
+/gl⌢beView Portfolio
+/envel⌢perahulatram0226@gmail.com/githubGitHub/linkedinLinkedIn
+/codeLeetCode/hackerrankHackerRank♂phone+91-7028001126
+Work Experience
+Software Engineer Intern, VRITTIFY AI — (Remote)Apr 2026 – Present
+•Built and fine-tuned ML models for real-world AI applications; contributed to GenAI and Agentic AI workflows.
+•Developed data preprocessing and transformation pipelines; built model evaluation frameworks improving accuracy.
+Software Developer Intern, Resobrand — (Remote)Mar 2026 – Apr 2026
+•Engineered backend services in Golang and Spring Boot improving API latency by 30% under concurrent load.
+•Deployed cloud-based systems with structured logging, reducing failure rates and improving service reliability.
+Open Source Contributor, CNCF OpenTelemetry — (Remote)Nov 2025 – Present
+•Resolved distributed tracing issues improving observability pipeline performance across production-grade systems.
+•Contributed fixes across multiple modules; strengthened ETL and data pipeline observability tooling.
+DevOps Intern, Vaidsys Technologies — (Remote)Jul 2025 – Sep 2025
+•Automated CI/CD pipelines reducing deployment effort by 60%; improved release consistency.
+•Improved system uptime by implementing Linux-based monitoring and debugging workflows.
+Academic Qualifications
+Year Degree Institute CPI
+2023 – 2027 B.Tech (CSE) SGGS Institute of Engineering & Technology, Nanded 8.0/10
+Competitive Programming & Achievements
+•Solved 400+ problems on LeetCode and HackerRank focusing on data structures, algorithms, and system design.
+•Finalist:– MIT WPU|Finalist:TetherX 36-hour Hackathon (CodeChef VIT Chennai)|4th place, Ideathon 3.0.
+•Finalist:YOLO 24 Hackathon – MIT WPU|Finalist:TetherX 36-hour Hackathon (CodeChef VIT Chennai)|4th
+place, Ideathon 3.0.
+•Participated in Meta×Scalar Hackathon and South Bitwars 3.0 (VIT); regular participant in competitive coding contests.
+•Certifications:GoF Design Patterns (Udemy), REST API (HackerRank), GoLang (HackerRank)
+Key Projects
+Emo-Health – AI Emotion Detection & Mental Health Platform — April
+2026
+/gl⌢beLive Demo|/githubSource Code
+•Built real-time emotion detection system using TensorFlow and OpenCV with facial and voice-based recognition.
+•Integrated multi-agent generative AI logic to deliver personalized mental health feedback and intervention suggestions.
+StockIQ – NSE Market Intelligence Platform — April 2026/gl⌢beLive Demo|/githubSource Code
+•Built FastAPI + SQLite data pipeline tracking 30 NSE stocks across 6 sectors; exposed 7 REST endpoints for market
+intelligence workflows including sector heatmap, top movers, and comparative analytics.
+•Implemented linear regression price forecasting and volatility scoring (30-day CV) on structured financial time-series
+data.
+Desert-Strike – Adaptive Terrain Intelligence System (ATIS) — April 2026/githubSource Code
+•Led team Block-Coders to build a semantic segmentation system for desert terrain tackling cross-domain shift; engineered
+Domain Gap Estimator, Pseudo-Label Self-Training, and Class-Weighted Dice+Focal loss pipeline.
+•Improved mIoU from 52.3% to 64.7% (+23.7%); rare class IoU gains: Logs +288%, Flowers +217%.
+Arogya-Dost AI – Multi-Agent Clinical Diagnostic System — March 2026/githubSource Code
+•Developed RAG-based AI system with 4900+ disease mappings; applied multi-agent reasoning and iterative clinical
+questioning for high-accuracy diagnosis with multilingual accessibility.
+FinFlow – Multi-Tenant Financial Governance Platform — March 2026/githubSource Code
+•Built multi-tenant SaaS platform with RBAC, JWT authentication, pessimistic locking, and comprehensive audit logging.
+•Designed ETL-style budget validation and approval pipelines ensuring data quality, regulatory compliance, and trace-
+ability.
+Technical Skills
+•Languages:Java, Python, Go (Golang), TypeScript, SQL, Scala (basic)
+•AI, ML & GenAI:TensorFlow, OpenCV, Generative AI, RAG, LangGraph, Multi-Agent Systems, Agentic AI
+•Data Engineering:ETL Pipelines, Data Warehousing, Data Validation & Quality, Structured/Semi-Structured Data
+(CSV, JSON, APIs)
+•Databases:PostgreSQL, MongoDB, SQLite, MySQL, NoSQL (Cassandra basic), Database Design & Optimization
+•Big Data & Cloud:Hadoop (basic), Apache Spark (basic), AWS/GCP (basic), Docker, CI/CD, Cloud Deployment
+•Backend & APIs:Spring Boot, FastAPI, Node.js, REST APIs, Microservices, Golang
+•Core CS:Data Structures & Algorithms, OOP, Operating Systems, Computer Networks, DBMS
+•Tools & DevOps:Git, GitHub, Linux/Unix, Postman, Maven, Gradle, OpenTelemetry, Observability

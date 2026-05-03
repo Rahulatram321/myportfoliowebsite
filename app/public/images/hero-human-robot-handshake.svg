@@ -1,0 +1,69 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="960" y1="0" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EEF4"/>
+      <stop offset="1" stop-color="#BCC9D8"/>
+    </linearGradient>
+    <linearGradient id="humanSuit" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#131722"/>
+      <stop offset="1" stop-color="#2D3345"/>
+    </linearGradient>
+    <linearGradient id="robotBody" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D8E0EA"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#DEE6F0"/>
+      <stop offset="0.55" stop-color="#99A6B7"/>
+      <stop offset="1" stop-color="#E4EBF4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1285 222) rotate(90) scale(52)">
+      <stop stop-color="#6EE7B7"/>
+      <stop offset="1" stop-color="#6EE7B7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurSoft" x="-80" y="-80" width="2080" height="1240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <g opacity="0.55" filter="url(#blurSoft)">
+    <path d="M0 1080L640 0H780L120 1080H0Z" fill="#8EA0B5"/>
+    <path d="M1920 1080L1280 0H1140L1800 1080H1920Z" fill="#8EA0B5"/>
+  </g>
+
+  <g opacity="0.82">
+    <path d="M860 1080V130L960 20L1060 130V1080H860Z" fill="#C5D0DD"/>
+    <path d="M910 1080V190L960 136L1010 190V1080H910Z" fill="#E6EDF5"/>
+  </g>
+
+  <g opacity="0.45">
+    <path d="M225 1080V210L525 110V1080H225Z" fill="#D0DAE6"/>
+    <path d="M1395 1080V110L1695 210V1080H1395Z" fill="#D0DAE6"/>
+  </g>
+
+  <g>
+    <path d="M0 1080V620C130 595 235 560 315 515C364 488 420 485 470 512L748 664L654 1080H0Z" fill="url(#humanSuit)"/>
+    <path d="M525 550L760 683L685 806L464 694C430 677 414 638 427 602C440 569 485 547 525 550Z" fill="#E4B990"/>
+    <path d="M707 690C752 688 784 718 796 742C809 767 815 805 768 832L718 854L642 752L675 714C683 705 694 699 707 690Z" fill="#D3A57F"/>
+  </g>
+
+  <g>
+    <path d="M1920 1080V525C1828 498 1715 502 1612 550L1295 699L1366 1080H1920Z" fill="url(#robotBody)"/>
+    <path d="M1405 731L1268 698C1227 688 1183 711 1170 752C1156 795 1177 839 1222 853L1367 893L1405 731Z" fill="url(#metal)"/>
+    <path d="M1318 664C1368 650 1404 680 1420 708C1435 737 1439 781 1388 808L1341 830L1268 700L1294 676C1300 670 1309 666 1318 664Z" fill="url(#metal)"/>
+
+    <ellipse cx="1340" cy="208" rx="69" ry="84" fill="url(#robotBody)"/>
+    <ellipse cx="1318" cy="202" rx="24" ry="24" fill="#0F172A"/>
+    <circle cx="1318" cy="202" r="11" fill="#6EE7B7"/>
+    <circle cx="1318" cy="202" r="52" fill="url(#glow)"/>
+  </g>
+
+  <g>
+    <path d="M753 727C781 712 825 716 853 742L911 796L967 756C997 734 1039 730 1071 747C1118 772 1127 832 1094 871L1012 969C985 1001 945 1008 909 989L767 911C716 883 699 811 729 760L753 727Z" fill="url(#metal)"/>
+    <path d="M854 742L917 791L968 754L922 708L854 742Z" fill="#F1F5F9"/>
+    <rect x="884" y="805" width="59" height="18" rx="9" fill="#93A5B9"/>
+    <rect x="910" y="838" width="61" height="18" rx="9" fill="#93A5B9"/>
+  </g>
+</svg>

@@ -1,0 +1,235 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0c0c0e;
+    --bg-elevated: #121215;
+    --surface: rgba(255, 255, 255, 0.03);
+    --surface-strong: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text-primary: #f8fafc;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
+    --accent: #6ee7b7;
+    --accent-contrast: #052e22;
+    --radius: 14px;
+  }
+
+  html[data-theme='light'] {
+    --bg: #f8f8f6;
+    --bg-elevated: #ffffff;
+    --surface: rgba(12, 12, 14, 0.03);
+    --surface-strong: rgba(12, 12, 14, 0.06);
+    --border: rgba(12, 12, 14, 0.12);
+    --border-strong: rgba(12, 12, 14, 0.18);
+    --text-primary: #101113;
+    --text-secondary: #27272a;
+    --text-muted: #52525b;
+    --accent: #6ee7b7;
+    --accent-contrast: #083a2b;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    transition: color 0.24s ease, background-color 0.24s ease, border-color 0.24s ease, transform 0.24s ease,
+      opacity 0.24s ease;
+  }
+
+  *:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 70%, white 30%);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--text-primary);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Cal Sans', 'Geist', 'Inter', sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono-custom {
+    font-family: 'IBM Plex Mono', 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  }
+
+  .section-shell {
+    @apply relative w-full py-20 md:py-28;
+    animation: sectionFadeIn 0.55s ease both;
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  .section-eyebrow {
+    @apply font-mono-custom mb-3 text-xs uppercase tracking-[0.22em];
+    color: var(--accent);
+  }
+
+  .section-title {
+    @apply font-display text-3xl leading-tight md:text-5xl;
+    color: var(--text-primary);
+  }
+
+  .section-subtitle {
+    @apply mt-4 max-w-2xl text-sm md:text-base;
+    color: var(--text-muted);
+  }
+
+  .glass-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.32s ease, border-color 0.32s ease, background-color 0.32s ease, box-shadow 0.32s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border) 60%);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .glass-card-strong {
+    background: var(--surface-strong);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.32s ease, border-color 0.32s ease, background-color 0.32s ease, box-shadow 0.32s ease;
+  }
+
+  .glass-card-strong:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 46%, var(--border-strong) 54%);
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .tag-chip {
+    @apply font-mono-custom rounded-full px-3 py-1 text-xs;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--text-secondary);
+    transition: transform 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
+  }
+
+  .tag-chip:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .btn-primary {
+    @apply font-display inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border: 1px solid color-mix(in srgb, var(--accent) 80%, black 20%);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.98);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+
+  .btn-secondary {
+    @apply font-display inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    background: transparent;
+  }
+
+  .btn-secondary:hover {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border) 50%);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .nav-shell {
+    background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 26px color-mix(in srgb, black 30%, transparent);
+  }
+}
+
+@layer utilities {
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bg-grid-subtle {
+    background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 30%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--border) 30%, transparent) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
